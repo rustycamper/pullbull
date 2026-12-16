@@ -68,10 +68,10 @@ public enum ChangeDetector {
             let since = old.fetchedAt.addingTimeInterval(-reviewRequestLag)
             let said = Set(dismissed.map(\.pr.key))
             for pr in new.reviewCandidates where filters.keeps(pr, now: now) && !said.contains(pr.key) && !readiedHere.contains(pr.key) {
-                guard let reason = ReviewRules.status(of: pr, me: me, myTeams: myTeams).reviewReason else { continue }
+                guard ReviewRules.status(of: pr, me: me, myTeams: myTeams).reviewReason != nil else { continue }
                 if let prev = before[pr.key] {
                     if ReviewRules.status(of: prev, me: me, myTeams: myTeams).reviewReason != nil { continue }
-                } else if let at = reasonTime(reason, of: pr, me: me, myTeams: myTeams), at < since {
+                } else if let at = reasonTime(of: pr, me: me, myTeams: myTeams), at < since {
                     // Back on the list (reopened, or missed by a search) for a reason older than the poll.
                     continue
                 }
@@ -148,12 +148,11 @@ public enum ChangeDetector {
     /// How long the app keeps a PR in `readiedHere`: the edit's override lifetime plus the request lag.
     public static let readiedHereWindow: TimeInterval = EditOverrides.lifetime + reviewRequestLag
 
-    /// When the reason `pr` needs my review arose: the newest pending request to me or to a team of mine,
-    /// or the head commit for new commits since my review. Nil when unknown, which notifies as before.
+    /// When the reason `pr` needs my review arose: the newest pending request to me or to a team of mine.
+    /// Nil when unknown, which notifies as before.
     private static func reasonTime(
-        _ reason: ReviewReason, of pr: PullRequest, me: String, myTeams: Set<String>
+        of pr: PullRequest, me: String, myTeams: Set<String>
     ) -> Date? {
-        if case .newCommitsSinceReview = reason { return pr.headCommitDate }
         let pending = Set(pr.reviewRequests.map(\.key))
         let mine = [Reviewer.user(me).key] + myTeams.map { Reviewer.team(slug: $0, name: $0).key }
         return mine.filter(pending.contains).compactMap { pr.reviewRequestTimes[$0] }.max()

@@ -6,8 +6,6 @@ public enum ReviewReason: Equatable, Sendable {
     case requested
     /// Requested from me directly again after I reviewed it.
     case reRequested
-    /// The head moved past the commit I reviewed.
-    case newCommitsSinceReview
     /// Requested from a team of mine (its slug), and I haven't reviewed it yet.
     case teamRequested(String)
 }
@@ -34,21 +32,14 @@ public enum ReviewRules {
         }
         if directlyRequested { return .needsReview(mine == nil ? .requested : .reRequested) }
 
-        guard let mine, let reviewedAt = mine.submittedAt else {
+        // New commits after my review don't bring it back: only a re-request does.
+        guard let mine else {
             let teams = Set(myTeams.map { $0.lowercased() })
             let teamSlug = pr.reviewRequests.lazy.compactMap { request -> String? in
                 if case .team(let slug, _) = request, teams.contains(slug.lowercased()) { return slug }
                 return nil
             }.first
             return teamSlug.map { .needsReview(.teamRequested($0)) } ?? .notRequested
-        }
-
-        // New commits since my review: the reviewed commit is no longer the head. Pushed time isn't
-        // available, so without oids the head's commit date is the fallback.
-        if let head = pr.headCommitOid, let reviewed = mine.commitOid {
-            if head != reviewed { return .needsReview(.newCommitsSinceReview) }
-        } else if let head = pr.headCommitDate, head > reviewedAt {
-            return .needsReview(.newCommitsSinceReview)
         }
         return mine.state == .approved ? .approvedByMe : .reviewedByMe
     }

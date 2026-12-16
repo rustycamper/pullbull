@@ -130,7 +130,6 @@
   const INFO = {
     requested: { symbol: "bell", text: "Req" },
     reRequested: { symbol: "arrow.uturn.left", text: "Re-req" },
-    newCommits: { symbol: "arrow.triangle.2.circlepath", text: "New commits" },
     youApprovedNotCounted: { symbol: "checkmark", text: "You approved · not counted" },
     conflicts: { symbol: "exclamationmark.triangle", text: "Conflicts", warning: true },
   };

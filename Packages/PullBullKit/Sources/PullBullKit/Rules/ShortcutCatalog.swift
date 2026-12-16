@@ -66,8 +66,7 @@ public enum ShortcutCatalog {
                 Shortcut("Copy owner/repo#123", [["⇧", "⌘", "C"]]),
                 Shortcut("Copy Markdown link", [["⌥", "⌘", "C"]]),
                 Shortcut("Copy checkout command", [["⌃", "⌘", "C"]], note: "Pull requests"),
-                Shortcut("Files changed", [["⇧", "⌘", "↩"]],
-                         note: "Pull requests. Only the changes since your review when there are new commits"),
+                Shortcut("Files changed", [["⇧", "⌘", "↩"]], note: "Pull requests"),
             ]),
             ShortcutSection("Search", [
                 Shortcut("Search", [["/"], ["⌘", "F"]], note: "Or just start typing"),

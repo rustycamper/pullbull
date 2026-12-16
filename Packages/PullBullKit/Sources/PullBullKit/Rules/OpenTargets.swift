@@ -1,29 +1,14 @@
 import Foundation
 
-/// ⇧⌘↩ and the row menu's files item: a PR's Files changed page, or on a PR with new commits since my
-/// review, only the changes from the commit I reviewed to the head. A force-pushed reviewed commit can
-/// land on GitHub's error page; that is accepted.
+/// ⇧⌘↩ and the row menu's files item: a PR's Files changed page.
 public struct FilesLink: Equatable, Sendable {
     public let url: URL
-    /// Whether `url` compares my reviewed commit with the head.
-    public let sinceReview: Bool
 
-    public var menuTitle: String { sinceReview ? "Open Changes Since My Review" : "Open Files Changed" }
+    public var menuTitle: String { "Open Files Changed" }
 
-    /// `…/pull/N/files`, for a PR whose list data (and review) is not at hand.
+    /// `…/pull/N/files`.
     public static func plain(_ key: PRKey) -> FilesLink {
-        FilesLink(url: OpenTargets.pullPage(key, "files"), sinceReview: false)
-    }
-
-    /// `…/pull/N/files/<reviewed>..<head>` when the PR needs my review for new commits and both oids are
-    /// known; `…/pull/N/files` otherwise.
-    public static func target(for pr: PullRequest, me: String, myTeams: Set<String>) -> FilesLink {
-        let files = plain(pr.key).url
-        guard ReviewRules.status(of: pr, me: me, myTeams: myTeams).reviewReason == .newCommitsSinceReview,
-              let head = pr.headCommitOid, let reviewed = ReviewRules.myReview(pr, me: me)?.commitOid,
-              head != reviewed
-        else { return FilesLink(url: files, sinceReview: false) }
-        return FilesLink(url: files.appendingPathComponent("\(reviewed)..\(head)"), sinceReview: true)
+        FilesLink(url: OpenTargets.pullPage(key, "files"))
     }
 }
 

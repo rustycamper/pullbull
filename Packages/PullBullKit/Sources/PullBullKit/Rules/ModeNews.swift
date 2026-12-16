@@ -1,8 +1,8 @@
 import Foundation
 
 /// What each mode has for me that is new since I last looked at it, for the dot on the other mode's
-/// glyph: Pull Requests counts PRs newly in Review (a new request, a re-request, new commits since my
-/// review), Issues counts issues newly in Assigned. The mode on screen is always seen; the other one
+/// glyph: Pull Requests counts PRs newly in Review (a new request or a re-request),
+/// Issues counts issues newly in Assigned. The mode on screen is always seen; the other one
 /// compares its items with those it had when it was last on screen. The first look at a mode (launch,
 /// another account) only records a baseline, as does a look on another basis: what decides the list
 /// changed (Review's filters, Assigned's board), so items it adds or drops aren't news. Kept in memory only.
@@ -46,7 +46,7 @@ public struct ModeNews: Equatable, Sendable {
         basis = [:]
     }
 
-    /// Review's rows awaiting my review, each with its reason, so a re-request or new commits on a PR
+    /// Review's rows awaiting my review, each with its reason, so a re-request on a PR
     /// already listed counts as new. PRs I already approved (no reason) don't count. A team request
     /// counts as one reason whichever of my teams it names, so a second team's request isn't news.
     public static func items(review rows: [Row]) -> Set<Item> {
@@ -59,7 +59,6 @@ public struct ModeNews: Equatable, Sendable {
         switch reason {
         case .requested: "requested"
         case .reRequested: "reRequested"
-        case .newCommitsSinceReview: "newCommits"
         case .teamRequested: "team"
         }
     }

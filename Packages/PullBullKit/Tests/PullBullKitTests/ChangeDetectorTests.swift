@@ -100,11 +100,11 @@ private func events(
         #expect(e.map(\.pr.key.number) == [2])
     }
 
-    @Test func oldCommitsSinceMyReviewThatComeBackDoNotNotify() {
+    @Test func newCommitsSinceMyReviewDoNotNotify() {
         let reviewed = Review(author: "me", state: .approved, submittedAt: now.addingTimeInterval(-7200))
-        let old = pr(1, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-3600))
-        let fresh = pr(2, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-20))
-        #expect(events(snap(at: now.addingTimeInterval(-60)), snap(review: [old, fresh])).map(\.pr.key.number) == [2])
+        let before = pr(1, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-9000))
+        let after = pr(1, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-20))
+        #expect(events(snap(review: [before], at: now.addingTimeInterval(-60)), snap(review: [after])).isEmpty)
     }
 
     @Test func theWindowEndsTenMinutesBeforeTheLastPoll() {
@@ -153,10 +153,11 @@ private func events(
     }
 
     @Test func aPRSeenLastPollWithoutAReasonNotifiesWhateverItsTimes() {
-        // On the list without needing me (approved), then new commits: a change seen live, so it counts.
+        // On the list without needing me (approved), then re-requested: a change seen live, so it counts
+        // even though the request's time is older than the window.
         let reviewed = Review(author: "me", state: .approved, submittedAt: now.addingTimeInterval(-7200))
-        let before = pr(1, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-9000))
-        let after = pr(1, reviews: [reviewed], headCommitDate: now.addingTimeInterval(-3600))
+        let before = pr(1, reviews: [reviewed])
+        let after = pr(1, reviews: [reviewed], requests: [.user("me")], requestedAt: ["me": now.addingTimeInterval(-3600)])
         #expect(events(snap(review: [before], at: now.addingTimeInterval(-60)), snap(review: [after])).count == 1)
     }
 

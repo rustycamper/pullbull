@@ -30,7 +30,7 @@ Keyboard-first · Native SwiftUI · Edits only what you pick
 | <img src="docs/media/icons/bell-badge.png" width="22" height="22" alt=""> | Review requests get lost among CI, mentions and bot comments | **Needs your review**, first in the list, with only PRs waiting on you or your team. Count in the menu bar |
 | <img src="docs/media/icons/text-magnifyingglass.png" width="22" height="22" alt=""> | You remember what a PR or issue was about, not its title or number; a chat mentions one loosely | **Ask AI**: describe it in your own words (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>Return</kbd>), answered by Anthropic with your own API key. Off by default |
 | <img src="docs/media/icons/sparkles.png" width="22" height="22" alt=""> | Agents open PRs faster than you can track them | **Your PRs**: what needs you, apart from what waits on others. Review state, checks, *Ready to merge* when approved and green |
-| <img src="docs/media/icons/arrow-triangle-2-circlepath.png" width="22" height="22" alt=""> | Re-requests and new commits after your review go unnoticed | Both land back in **Needs your review**, marked with why |
+| <img src="docs/media/icons/arrow-triangle-2-circlepath.png" width="22" height="22" alt=""> | A re-request after your review goes unnoticed | It lands back in **Needs your review**, marked as re-requested. New commits alone don't bring a PR back |
 | <img src="docs/media/icons/rectangle-split-3x1.png" width="22" height="22" alt=""> | The Projects board is slow for a quick look | Issues in sections (**Assigned to you**, **You opened**, a folded **Rest of the board**), with **Assigned**, **Created** and **Board** chips, grouped by board Status |
 | <img src="docs/media/icons/link.png" width="22" height="22" alt=""> | Finding the PR that closes an issue takes clicks | Issue detail lists its linked PRs. Open one, <kbd>Esc</kbd> returns |
 | <img src="docs/media/icons/bubble-left.png" width="22" height="22" alt=""> | Answering a question in a thread means opening the browser | **Comment** from the detail, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd>, `@` to tag people, <kbd>⌘</kbd><kbd>Return</kbd> to send. Emoji **reactions** on a comment, a review or the description in one click |
@@ -55,7 +55,7 @@ Keyboard-first · Native SwiftUI · Edits only what you pick
 | &emsp;&emsp;&emsp; | Mode | List | Shows |
 |:-:|---|---|---|
 | <kbd>⌘</kbd><kbd>1</kbd> | **Pull Requests** | All | **Needs your review**, **Your PRs**, **Waiting on others**, then folded *Recently closed* (last 7 days) and *Team* |
-| | | Needs you | PRs requesting your or your team's review, re-requests, new commits since your review, with lines changed |
+| | | Needs you | PRs requesting your or your team's review, and re-requests, with lines changed |
 | | | Mine | **Your PRs** (ready to merge, changes requested, failing checks, conflicts, drafts), **Waiting on others**, folded *Recently closed*. Checked every 30 s while CI runs |
 | | | Team | Other open PRs in the org, by repo or by author; not the ones in Needs you |
 | <kbd>⌘</kbd><kbd>2</kbd> | **Issues** | All | **Assigned to you**, **You opened** (not the ones assigned to you), then a folded *Rest of the board*. Each row shows its Status as a chip; issues done on the board stay out |
@@ -115,7 +115,7 @@ Combine `@`, `~`, `is:`, `status:`, `updated:`, `review:`, `repo:`, `size:` and 
 | <kbd>⌥</kbd><kbd>↑</kbd> <kbd>⌥</kbd><kbd>↓</kbd> | Previous / next group |
 | <kbd>⌥</kbd><kbd>↓</kbd> <kbd>⌥</kbd><kbd>↑</kbd> in the detail | Next / previous item, without going back |
 | <kbd>Return</kbd> · <kbd>⌘</kbd><kbd>Return</kbd> | Open detail · open on GitHub |
-| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed, or only what changed since your review |
+| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed |
 | <kbd>⌘</kbd><kbd>1</kbd> · <kbd>⌘</kbd><kbd>2</kbd> · <kbd>⌘</kbd><kbd>3</kbd> | Pull Requests · Issues · Stats |
 | <kbd>/</kbd> or just type | Search |
 | <kbd>⌃</kbd><kbd>1</kbd>…<kbd>⌃</kbd><kbd>9</kbd> | Saved searches |

@@ -457,11 +457,12 @@ private func mergeDetail(state: PRState? = .open, merge: MergeInfo? = nil) -> PR
         #expect(o.apply(toRequests: [], on: editKey(77)).contains(.user("bob")))
     }
 
-    @Test func reviewPastPushNeedsReviewAgain() {
+    // New commits after the review don't put it back in Needs you: only a re-request does.
+    @Test func reviewPastPushStaysApproved() {
         var o = EditOverrides()
         o.record(.review(state: .approved, commit: "abc", viewer: "pb"), on: editKey(77), at: t0)
         let shown = o.apply(to: editPR(77, headOid: "def"))
-        #expect(ReviewRules.status(of: shown, me: "pb", myTeams: []) == .needsReview(.newCommitsSinceReview))
+        #expect(ReviewRules.status(of: shown, me: "pb", myTeams: []) == .approvedByMe)
     }
 
     // GitHub drops the viewer's own request when they review, so a self-add made just before never agrees

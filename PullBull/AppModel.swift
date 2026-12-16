@@ -2942,15 +2942,10 @@ extension AppModel {
         return ListNavigation.shown(listSelection, in: listKeys)
     }
 
-    /// ⇧⌘↩ and the row menu: Files changed, or the changes since my review.
-    func filesLink(for pr: PullRequest) -> FilesLink {
-        FilesLink.target(for: pr, me: snapshot?.org.viewer ?? "", myTeams: snapshot?.org.myTeams ?? [])
-    }
+    /// ⇧⌘↩ and the row menu: Files changed.
+    func filesLink(for pr: PullRequest) -> FilesLink { .plain(pr.key) }
 
-    /// The plain Files changed page while the PR's list data isn't at hand.
-    func filesLink(for key: PRKey) -> FilesLink {
-        pullRequest(for: key).map(filesLink(for:)) ?? .plain(key)
-    }
+    func filesLink(for key: PRKey) -> FilesLink { .plain(key) }
 
     /// Open Failing Check: the first failed check's page, from the detail when it still matches the row,
     /// else from a fresh detail fetch; the PR's Checks tab when that fails or finds no failed check.
