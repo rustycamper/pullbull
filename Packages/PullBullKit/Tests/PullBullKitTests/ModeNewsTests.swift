@@ -53,12 +53,12 @@ private func assigned(_ numbers: [Int], done: [Int] = []) -> IssueTabContents {
         #expect(news.newCount(.pullRequests) == 0)
     }
 
-    /// A PR already in Review that comes back for another reason (re-requested, new commits) is new.
-    @Test func reRequestAndNewCommitsCount() {
+    /// A PR already in Review that comes back for another reason (re-requested) is new.
+    @Test func reRequestCounts() {
         var news = ModeNews()
         news.observe(.pullRequests, items: ModeNews.items(review: [row(1, .requested), row(2, .requested)]), basis: "b", shown: false)
         news.observe(.pullRequests, items: ModeNews.items(review: [
-            row(1, .reRequested), row(2, .newCommitsSinceReview),
+            row(1, .reRequested), row(2, .reRequested),
         ]), basis: "b", shown: false)
         #expect(news.newCount(.pullRequests) == 2)
         #expect(news.note(.pullRequests) == "2 new in Review")

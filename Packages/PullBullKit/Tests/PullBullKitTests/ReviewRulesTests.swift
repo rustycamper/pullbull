@@ -49,11 +49,18 @@ import Testing
         #expect(Self.status(pr) == .approvedByMe)
     }
 
-    @Test func newCommitAfterApprovalNeedsReview() {
+    @Test func newCommitAfterApprovalStaysApproved() {
         let pr = Self.pr(
-            headCommitDate: Self.t0.addingTimeInterval(3600),
-            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0)])
-        #expect(Self.status(pr) == .needsReview(.newCommitsSinceReview))
+            headCommitDate: Self.t0.addingTimeInterval(3600), headCommitOid: "bbb",
+            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0, commitOid: "aaa")])
+        #expect(Self.status(pr) == .approvedByMe)
+    }
+
+    @Test func newCommitAfterChangesRequestedStaysReviewed() {
+        let pr = Self.pr(
+            headCommitDate: Self.t0.addingTimeInterval(3600), headCommitOid: "bbb",
+            reviews: [Review(author: "me", state: .changesRequested, submittedAt: Self.t0, commitOid: "aaa")])
+        #expect(Self.status(pr) == .reviewedByMe)
     }
 
     @Test func reRequestAfterReviewNeedsReview() {
@@ -85,18 +92,6 @@ import Testing
         #expect(Self.status(Self.pr(reviews: [r])) == .notRequested)
     }
 
-    @Test func missingHeadCommitDateFallsToReviewedState() {
-        let approved = Review(author: "me", state: .approved, submittedAt: Self.t0)
-        let changes = Review(author: "me", state: .changesRequested, submittedAt: Self.t0)
-        #expect(Self.status(Self.pr(headCommitDate: nil, reviews: [approved])) == .approvedByMe)
-        #expect(Self.status(Self.pr(headCommitDate: nil, reviews: [changes])) == .reviewedByMe)
-    }
-
-    @Test func commitEqualToReviewTimeIsNotNewer() {
-        let r = Review(author: "me", state: .approved, submittedAt: Self.t0)
-        #expect(Self.status(Self.pr(headCommitDate: Self.t0, reviews: [r])) == .approvedByMe)
-    }
-
     @Test func loginsCompareCaseInsensitively() {
         #expect(Self.status(Self.pr(author: "Me", requests: [.user("me")]), me: "ME") == .notRequested)
         #expect(Self.status(Self.pr(requests: [.user("ME")]), me: "me") == .needsReview(.requested))
@@ -108,34 +103,6 @@ import Testing
     @Test func dismissedReviewCountsAsReviewedByMe() {
         let r = Review(author: "me", state: .dismissed, submittedAt: Self.t0)
         #expect(Self.status(Self.pr(headCommitDate: Self.t0, reviews: [r])) == .reviewedByMe)
-    }
-
-    // MARK: Commit oids
-
-    @Test func pushedOlderCommitAfterReviewNeedsReview() {
-        // The new head was committed before my review but pushed after it: dates miss it, oids don't.
-        let pr = Self.pr(
-            headCommitDate: Self.t0, headCommitOid: "bbb",
-            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0.addingTimeInterval(60), commitOid: "aaa")])
-        #expect(Self.status(pr) == .needsReview(.newCommitsSinceReview))
-    }
-
-    @Test func reviewOfHeadCommitIsCurrentWhateverTheDates() {
-        let pr = Self.pr(
-            headCommitDate: Self.t0.addingTimeInterval(3600), headCommitOid: "aaa",
-            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0, commitOid: "aaa")])
-        #expect(Self.status(pr) == .approvedByMe)
-    }
-
-    @Test func missingOidFallsBackToDates() {
-        let later = Self.pr(
-            headCommitDate: Self.t0.addingTimeInterval(3600), headCommitOid: "bbb",
-            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0)])
-        #expect(Self.status(later) == .needsReview(.newCommitsSinceReview))
-        let earlier = Self.pr(
-            headCommitDate: Self.t0, headCommitOid: nil,
-            reviews: [Review(author: "me", state: .approved, submittedAt: Self.t0.addingTimeInterval(60), commitOid: "aaa")])
-        #expect(Self.status(earlier) == .approvedByMe)
     }
 
     // MARK: Reasons
@@ -163,12 +130,12 @@ import Testing
         #expect(Self.status(pr, teams: ["core", "backend"]) == .needsReview(.teamRequested("Backend")))
     }
 
-    @Test func teamRequestWithNewCommitsSinceMyReview() {
+    @Test func teamRequestWithNewCommitsSinceMyReviewStaysReviewed() {
         let pr = Self.pr(
             headCommitOid: "bbb",
             reviews: [Review(author: "me", state: .commented, submittedAt: Self.t0, commitOid: "aaa")],
             requests: [.team(slug: "core", name: "core")])
-        #expect(Self.status(pr, teams: ["core"]) == .needsReview(.newCommitsSinceReview))
+        #expect(Self.status(pr, teams: ["core"]) == .reviewedByMe)
     }
 
     @Test func reviewReasonIsNilUnlessNeedsReview() {

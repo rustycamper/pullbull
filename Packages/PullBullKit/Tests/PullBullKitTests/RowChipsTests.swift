@@ -152,7 +152,6 @@ import Testing
 
     @Test func reviewReasonsAreInfo() {
         #expect(Self.chips(Self.row(reason: .reRequested), .review).info == [.reRequested])
-        #expect(Self.chips(Self.row(reason: .newCommitsSinceReview), .review).info == [.newCommits])
         #expect(Self.chips(Self.row(reason: .teamRequested("web")), .review).info == [.viaTeam("org/web")])
     }
 
@@ -194,7 +193,6 @@ import Testing
         #expect(RowChips.Info.reviewWait(wait).symbol == "clock")
         #expect(RowChips.Info.reviewWait(wait).isReviewWait)
         #expect(!RowChips.Info.conflicts.isReviewWait)
-        #expect(RowChips.Info.newCommits.label == "New commits since your review")
         #expect(RowChips.Info.viaTeam("org/web").text == "via @org/web")
         #expect(RowChips.Info.reRequested.text == "Re-req")
         #expect(RowChips.Info.reRequested.label == "Review re-requested from you")

@@ -20,7 +20,6 @@ public struct RowChips: Equatable, Sendable {
         /// Requested from me directly, first time.
         case requested
         case reRequested
-        case newCommits
         /// Requested from a team of mine: `org/slug`, or the bare slug when the repo has no owner.
         case viaTeam(String)
         /// GitHub reports merge conflicts with the base branch; shown on every tab and in search, last in the row.
@@ -33,7 +32,6 @@ public struct RowChips: Equatable, Sendable {
             case .reviewWait: "clock"
             case .requested: "bell"
             case .reRequested: "arrow.uturn.left"
-            case .newCommits: "arrow.triangle.2.circlepath"
             case .viaTeam: "person.2"
             case .conflicts: "exclamationmark.triangle"
             }
@@ -47,7 +45,6 @@ public struct RowChips: Equatable, Sendable {
             case .youApprovedNotCounted: "You approved · not counted"
             case .requested: "Req"
             case .reRequested: "Re-req"
-            case .newCommits: "New commits"
             case .viaTeam(let team): "via @\(team)"
             case .conflicts: "Conflicts"
             }
@@ -60,7 +57,6 @@ public struct RowChips: Equatable, Sendable {
             case .reviewWait(let wait): wait.label
             case .requested: "Review requested from you"
             case .reRequested: "Review re-requested from you"
-            case .newCommits: "New commits since your review"
             case .viaTeam(let team): "Requested via @\(team)"
             case .conflicts: "Merge conflicts"
             default: text
@@ -118,7 +114,6 @@ public struct RowChips: Equatable, Sendable {
             } else {
                 switch row.reviewReason {
                 case .reRequested: .reRequested
-                case .newCommitsSinceReview: .newCommits
                 case .teamRequested(let slug):
                     .viaTeam(ReviewWait.teamPath(slug, repo: pr.key.repo))
                 case .requested: .requested

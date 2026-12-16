@@ -28,7 +28,7 @@ struct NotificationSettingsTab: View {
                 }
                 Section("Pull requests I review") {
                     Toggle(isOn: $model.settings.notify.reviewRequested) {
-                        RowLabel("Review requested", note: "Also re-requests, and new commits since your review")
+                        RowLabel("Review requested", note: "Also re-requests")
                     }
                     Toggle(isOn: $model.settings.notify.reviewDismissed) {
                         RowLabel("Review dismissed", note: "When someone dismisses your approval or requested changes")

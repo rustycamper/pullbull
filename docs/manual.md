@@ -73,7 +73,7 @@ One list in sections, scoped by chips above it. It opens on All, or on the choic
 | Chip | Shows |
 |---|---|
 | All | Needs your review, Your PRs, Waiting on others, then Recently closed and Team, folded. No count |
-| Needs you | PRs waiting on you or your team. Icon says why: requested, team, re-requested, new commits. Lines added and removed (`+120 −30`), not in compact cards. Oldest first: [Sort](#sorting) |
+| Needs you | PRs waiting on you or your team. Icon says why: requested, team, re-requested. New commits after your review don't bring a PR back; only a re-request does. Lines added and removed (`+120 −30`), not in compact cards. Oldest first: [Sort](#sorting) |
 | Mine | Your PRs, Waiting on others, folded Recently closed: yours closed or merged in the last 7 days. Review pills, checks, **Ready to merge** (a green glyph) |
 | Team | Other open PRs in the org, not the ones in Needs you. Group by author: Settings → General. No chip without an org |
 
@@ -104,7 +104,7 @@ A PR waiting on review shows who it waits on and for how long (🕒 @dana 3d, "+
 - **Pending CI:** while checks run on your PRs, PullBull checks up to 5 of them (newest commits first) every 30 s, for up to 20 minutes each, so *CI failed* and *Ready to merge* arrive sooner. Not while offline or rate-limited. Settings → General → Check my pending CI more often
 - **Detail:** who opened it and when it was last updated (the row's age), or when it was merged or closed · assignees, labels and reviewers (click to change) · the issues it closes ([Linked issues](#relationships)) · checks (a cancelled run reads cancelled, not failed, though GitHub still marks the PR failed) · description (long ones fold) · the newest comments, with earlier ones counted above, and the text of each person's latest review among them, tagged Approved, Changes requested or Reviewed · files (click one to open its diff on GitHub). A [comment field](#commenting), with a **Review** button when you can [review](#reviewing) the PR and a **Merge** button when you can [merge](#merging) it, is pinned at the bottom. The header has **Open on GitHub**, Copy Link and Refresh, and **Copy branch** sits at the end of the head branch's chip. Markdown incl. `<details>`. **Open Failing Check** beside failed checks, and [**Re-run failed jobs**](#re-running-failed-jobs) when you can
 - **Labels:** up to two chips per row (none in compact cards), each led by a dot in the label's GitHub colour, then "+N". A `~label` search puts that label first. The detail's Details card lists them all
-- **Right-click a row:** [Reviewers…](#editing) · [Assignees…](#editing) · [Labels…](#editing) · copy branch, link or Markdown link · open on GitHub · copy checkout command · open files changed (or changes since my review) · open failing check (when checks failed) · show only this repo · show only updated · search author
+- **Right-click a row:** [Reviewers…](#editing) · [Assignees…](#editing) · [Labels…](#editing) · copy branch, link or Markdown link · open on GitHub · copy checkout command · open files changed · open failing check (when checks failed) · show only this repo · show only updated · search author
 - **Right-click a group header** (repo, author): **Open All *N* on GitHub**, from two PRs up; above 8 it asks first. An author header's menu also offers **Search @*login*** and **Show Only Updated**. Headers in search results get their section's or tab's menus, without Show Only Updated
 - **Footer:** account · refresh · open on GitHub · Stats · the gear, a menu with Settings, Keyboard Shortcuts, Stats, About PullBull, Check for Updates (release builds) and Quit. Turns amber with **Retry** when a refresh fails
 - **Switch account:** click the account in the footer, or <kbd>⌘</kbd><kbd>⇧</kbd><kbd>A</kbd>. Lists your signed-in accounts, then GitHub CLI logins, each with the org it opens in; then Add Account… and Account Settings…. Each account comes back with its last org, and each org with its last board
@@ -319,7 +319,7 @@ Re-run the failed jobs of a pull request's GitHub Actions runs from its detail, 
 - Pull request results start in Everywhere, laid out in the list's sections: a PR the list holds sits in its section, one of yours it doesn't hold in Your PRs or Waiting on others, any other open one in **Other results**, after Team. Nothing is folded while you search. Merged and closed PRs follow in **Closed and merged** (issues: **Closed**), open until you fold it for this search. Click a chip, or press <kbd>←</kbd> / <kbd>→</kbd> at the field's start / end, to narrow to Needs you, Mine or Team; <kbd>←</kbd> from Needs you goes back to Everywhere, and <kbd>→</kbd> from Team does nothing. Click the narrowed chip again, or **Search everywhere** in the narrowed empty state, for Everywhere. Mine narrowed is laid out in its sections, Needs you and Team in their lists; Team leaves out what is in Needs you. Everywhere shows the results' count, a narrowed search none. Issue results take All's sections the same way: Assigned to you, You opened, Rest of the board, then **Other results**; an open result done on the board goes under **Done · still open**, dimmed, after Other results. Narrowing to Assigned, Created or Board lays results out as that chip does
 - The footer says what is searched and how many match, with a spinner while GitHub answers. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>↩</kbd> Ask AI shows there when it fits
 - <kbd>Return</kbd> opens the result you picked with <kbd>↓</kbd> <kbd>↑</kbd> or the mouse. No result is picked until you pick one, and typing drops the pick, so <kbd>Return</kbd> after typing doesn't open anything; it asks GitHub at once instead of after the typing pause. A `#123`, `owner/repo#123` or link with exactly one result picks it
-- **Right-click a result:** [Status](#editing) (issues, when a board is shown) · [Reviewers…](#editing) (PRs) · [Assignees…](#editing) · [Labels…](#editing) · copy branch (PRs), link or Markdown link · open on GitHub · copy checkout command · open files changed (or changes since my review) · open failing check (when checks failed) · show only this repo · search author. The checkout, files and failing check items are on PRs. Search author replaces the query; show only this repo keeps it and searches that repo
+- **Right-click a result:** [Status](#editing) (issues, when a board is shown) · [Reviewers…](#editing) (PRs) · [Assignees…](#editing) · [Labels…](#editing) · copy branch (PRs), link or Markdown link · open on GitHub · copy checkout command · open files changed · open failing check (when checks failed) · show only this repo · search author. The checkout, files and failing check items are on PRs. Search author replaces the query; show only this repo keeps it and searches that repo
 - Each result looks as it does in its section or tab: avatars in Needs your review and Team, the review notes and counts the tab shows, assignees on issues. A soft yellow highlight marks the words that matched, and `· author` (or reviewer, assignee) after the age says why an `@` matched. Merged and closed PRs and closed issues carry their pill (an issue's: purple when completed, gray when not planned). Compact cards drop the pill and show only how long ago it ended (`2d`); the glyph says merged or closed, and hovering spells it out
 - Compact cards (Settings → General) apply to results too, as in the lists
 - Matches in the other mode show a hint: <kbd>⌘</kbd><kbd>1</kbd> / <kbd>⌘</kbd><kbd>2</kbd>
@@ -417,7 +417,7 @@ Settings → Ask AI.
 | <kbd>⌘</kbd><kbd>C</kbd> | Copy link |
 | <kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd> | Copy `owner/repo#123` |
 | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd> | Copy Markdown link |
-| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed; on a PR with new commits since your review, just those changes |
+| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed |
 | <kbd>⌃</kbd><kbd>⌘</kbd><kbd>C</kbd> | Copy Checkout Command: `gh pr checkout 412 -R owner/repo` |
 | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>Return</kbd> | [Ask AI](#ask-ai), from the search field |
 | <kbd>⌘</kbd><kbd>1</kbd> · <kbd>⌘</kbd><kbd>2</kbd> · <kbd>⌘</kbd><kbd>3</kbd> | Pull Requests · Issues · [Stats](#stats) |
@@ -441,7 +441,7 @@ Settings → Ask AI.
 | <kbd>⌥</kbd><kbd>↓</kbd> <kbd>⌥</kbd><kbd>↑</kbd> | Next / previous item of the list or search you came from. The back button shows where you are (2 of 6). Stops at the ends. Not for a detail opened from a notification or a linked PR |
 | <kbd>⌘</kbd><kbd>Return</kbd> | Open on GitHub; in the comment field, posts the comment, or submits the review in review mode |
 | <kbd>⌘</kbd><kbd>C</kbd> · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd> · <kbd>⌥</kbd><kbd>⌘</kbd><kbd>C</kbd> | Same copies as the list |
-| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed; on a PR with new commits since your review, just those changes |
+| <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Return</kbd> | Files changed |
 | <kbd>⌃</kbd><kbd>⌘</kbd><kbd>C</kbd> | Copy Checkout Command: `gh pr checkout 412 -R owner/repo` |
 | <kbd>⌘</kbd><kbd>R</kbd> | Refresh |
 | <kbd>⌘</kbd><kbd>/</kbd> | Keyboard Shortcuts window |
@@ -510,7 +510,7 @@ Reopen within a minute and the detail is still there.
 | | New comment | on |
 | | Ready to merge: approved, checks green, no conflicts | off |
 | | Merged outside PullBull: by someone else, by you on GitHub, or by Merge when ready | on |
-| Pull requests I review | Review requested, re-requested, or new commits since your review | on |
+| Pull requests I review | Review requested or re-requested | on |
 | | Your review dismissed: your approval or requested changes, by someone else | on |
 | | New comment on a PR you reviewed | off |
 | Issues assigned to me | Newly assigned by someone else | off |
